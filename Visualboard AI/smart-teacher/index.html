@@ -58,83 +58,92 @@
                 <!-- SVG Character will be rendered dynamically by script.js -->
             </div>
 
-            <!-- Desk Object Overlay (when sitting or standing at desk) -->
-            <div id="desk-overlay" class="desk-container hidden">
-                <!-- Rendered dynamically -->
+            <!-- Desk Overlay for Table, Laptop, Plant -->
+            <div id="desk-overlay" class="desk-container hidden"></div>
+
+            <!-- Floating Bottom-Center Voice & Text Control Bar -->
+            <div id="floating-command-bar" class="floating-command-bar">
+                <button id="micButton" class="floating-mic-btn" aria-label="Toggle Voice Command Listening" title="Click or Press Space to Speak">
+                    <svg class="mic-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                        <line x1="8" y1="22" x2="16" y2="22"></line>
+                    </svg>
+                </button>
+                
+                <button id="stopButton" class="floating-stop-btn" aria-label="Stop Action Immediately" title="Stop Action Immediately (Esc)">
+                    ⏹️
+                </button>
+                
+                <form id="text-command-form" class="floating-input-form">
+                    <input type="text" id="commandInput" placeholder="Say or type &quot;Hi&quot; to begin..." autocomplete="off">
+                    <button type="submit" class="floating-send-btn" aria-label="Send Command" title="Send Command">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+
+                <div id="speechStatus" class="floating-speech-status">Say "Hi" to start!</div>
+                <div id="speechTranscript" class="speech-transcript hidden"></div>
             </div>
         </div>
 
         <!-- Right Control Panel Sidebar -->
         <aside id="control-sidebar">
 
-            <!-- Voice Control Center -->
-            <section class="panel-card voice-card">
-                <h2 class="card-title">🎙️ Voice Control Center</h2>
-                
-                <div class="pulse-wrapper">
-                    <div class="mic-pulse-ring ring-1"></div>
-                    <div class="mic-pulse-ring ring-2"></div>
-                    <button id="micButton" class="mic-btn" aria-label="Toggle Voice Command Listening">
-                        <svg class="mic-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                            <line x1="12" y1="19" x2="12" y2="22"></line>
-                            <line x1="8" y1="22" x2="16" y2="22"></line>
-                        </svg>
-                    </button>
-                </div>
+            <!-- Emergency Stop Action Button -->
+            <button id="sidebarStopBtn" class="sidebar-stop-btn" title="Stop All Actions (Esc)">
+                <span>⏹️</span>
+                <span>STOP ACTION IMMEDIATELY</span>
+            </button>
 
-                <div id="speechStatus" class="speech-status">
-                    Click Microphone or Press Space to speak commands
-                </div>
-                
-                <div id="speechTranscript" class="speech-transcript">
-                    <span class="transcript-placeholder">Listening for commands...</span>
-                </div>
-
-                <!-- Text Command Input Fallback -->
-                <form id="text-command-form" class="text-input-group">
-                    <input type="text" id="commandInput" placeholder="Or type command e.g., 'Hold book and point stick'..." autocomplete="off">
-                    <button type="submit" class="send-btn" aria-label="Send Command">Send</button>
-                </form>
-            </section>
-
-            <!-- Quick Objects / Accessories Toggle -->
-            <section class="panel-card objects-card">
-                <h2 class="card-title">📦 Accessories & Objects</h2>
-                <p class="card-subtext">Toggle objects directly or include them in voice commands!</p>
-                <div class="objects-grid">
-                    <button class="obj-btn" data-obj="book" id="btn-obj-book">
-                        <span class="obj-icon">📘</span>
-                        <span class="obj-name">Book</span>
+            <!-- Subject Lessons & Project Presentation Panel -->
+            <section class="panel-card lessons-card">
+                <h2 class="card-title">📚 Subject Curriculum & Projects</h2>
+                <p class="card-subtext">Click any topic to hear the teacher present on the whiteboard:</p>
+                <div class="lessons-grid">
+                    <button class="lesson-chip-btn" data-topic="newton">
+                        <span class="lesson-chip-icon">🔬</span>
+                        <span class="lesson-chip-text">Newton's 3rd Law</span>
                     </button>
-                    <button class="obj-btn" data-obj="pointer" id="btn-obj-pointer">
-                        <span class="obj-icon">🪄</span>
-                        <span class="obj-name">Pointer Stick</span>
+                    <button class="lesson-chip-btn" data-topic="voice">
+                        <span class="lesson-chip-icon">📝</span>
+                        <span class="lesson-chip-text">Active & Passive Voice</span>
                     </button>
-                    <button class="obj-btn" data-obj="pen" id="btn-obj-pen">
-                        <span class="obj-icon">🖊️</span>
-                        <span class="obj-name">Pen</span>
+                    <button class="lesson-chip-btn" data-topic="siet">
+                        <span class="lesson-chip-icon">🏛️</span>
+                        <span class="lesson-chip-text">Sri Shakthi College</span>
                     </button>
-                    <button class="obj-btn" data-obj="laptop" id="btn-obj-laptop">
-                        <span class="obj-icon">💻</span>
-                        <span class="obj-name">Laptop</span>
+                    <button class="lesson-chip-btn" data-topic="vijay">
+                        <span class="lesson-chip-icon">🌟</span>
+                        <span class="lesson-chip-text">TN CM Vijay Journey</span>
                     </button>
-                    <button class="obj-btn" data-obj="backpack" id="btn-obj-backpack">
-                        <span class="obj-icon">🎒</span>
-                        <span class="obj-name">Backpack</span>
+                    <button class="lesson-chip-btn" data-topic="ww1">
+                        <span class="lesson-chip-icon">🌍</span>
+                        <span class="lesson-chip-text">World War 1</span>
                     </button>
-                    <button class="obj-btn" data-obj="plant" id="btn-obj-plant">
-                        <span class="obj-icon">🪴</span>
-                        <span class="obj-name">Plant</span>
+                    <button class="lesson-chip-btn" data-topic="periodic">
+                        <span class="lesson-chip-icon">🧪</span>
+                        <span class="lesson-chip-text">Periodic Table</span>
                     </button>
-                    <button class="obj-btn" data-obj="desk" id="btn-obj-desk">
-                        <span class="obj-icon">🪑</span>
-                        <span class="obj-name">Desk</span>
+                    <button class="lesson-chip-btn" data-topic="math">
+                        <span class="lesson-chip-icon">📐</span>
+                        <span class="lesson-chip-text">Pythagoras Theorem</span>
                     </button>
-                    <button class="obj-btn reset-obj-btn" id="btn-clear-objects">
-                        <span class="obj-icon">🚫</span>
-                        <span class="obj-name">Clear All</span>
+                    <button class="lesson-chip-btn" data-topic="photosynthesis">
+                        <span class="lesson-chip-icon">🌿</span>
+                        <span class="lesson-chip-text">Photosynthesis</span>
+                    </button>
+                    <button class="lesson-chip-btn" data-topic="ai">
+                        <span class="lesson-chip-icon">🤖</span>
+                        <span class="lesson-chip-text">AI & Robotics</span>
+                    </button>
+                    <button class="lesson-chip-btn project-special-chip" data-topic="voxsim">
+                        <span class="lesson-chip-icon">⚡</span>
+                        <span class="lesson-chip-text">Our Project: VoxSim AI (SIH 2025)</span>
                     </button>
                 </div>
             </section>
@@ -145,14 +154,32 @@
                 <div class="poses-grid">
                     <button class="pose-btn active" data-pose="idle">🧍 Idle</button>
                     <button class="pose-btn" data-pose="teach_board">👨‍🏫 Teacher Teaches</button>
+                    <button class="pose-btn" data-pose="talk_gestures">🎙️ Present Front</button>
                     <button class="pose-btn" data-pose="wave">👋 Wave</button>
                     <button class="pose-btn" data-pose="point_up">☝️ Point Up</button>
                     <button class="pose-btn" data-pose="explain">🪄 Explain</button>
                     <button class="pose-btn" data-pose="read">📖 Read Book</button>
+                    <button class="pose-btn" data-pose="write">🖊️ Write Board</button>
                     <button class="pose-btn" data-pose="laptop_desk">💻 Laptop Desk</button>
                     <button class="pose-btn" data-pose="backpack_pose">🎒 Backpack</button>
                     <button class="pose-btn" data-pose="thumbs_up">👍 Thumbs Up</button>
                     <button class="pose-btn" data-pose="walk">🚶 Walk</button>
+                </div>
+            </section>
+
+            <!-- Accessories & Equipment Controls -->
+            <section class="panel-card accessories-card">
+                <h2 class="card-title">🎒 Accessories & Props</h2>
+                <p class="card-subtext">Toggle props on or off to customize the teacher:</p>
+                <div class="accessories-grid">
+                    <button class="obj-btn" data-obj="book">📘 Book</button>
+                    <button class="obj-btn" data-obj="pointer">🪄 Pointer</button>
+                    <button class="obj-btn" data-obj="pen">🖊️ Pen</button>
+                    <button class="obj-btn" data-obj="backpack">🎒 Backpack</button>
+                    <button class="obj-btn" data-obj="laptop">💻 Laptop</button>
+                    <button class="obj-btn" data-obj="desk">🪑 Desk</button>
+                    <button class="obj-btn" data-obj="plant">🪴 Plant</button>
+                    <button class="obj-btn reset-obj-btn" data-obj="reset">🔄 Reset All Props</button>
                 </div>
             </section>
 
@@ -173,35 +200,35 @@
             <section class="panel-card guide-card">
                 <h2 class="card-title">💡 Recognized Voice Commands</h2>
                 <div class="guide-list">
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Teacher Teaches" / "Teach"</span>
                         <span class="cmd-desc">Takes book & pointer stick, turns toward board & teaches</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Hold book and point stick"</span>
                         <span class="cmd-desc">Equips book & pointer in explaining pose</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Sit at desk with laptop"</span>
                         <span class="cmd-desc">Spawns desk, laptop & sits teacher</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Take pen and write"</span>
                         <span class="cmd-desc">Equips pen, opens whiteboard writing pose</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Put on backpack"</span>
                         <span class="cmd-desc">Equips teacher backpack</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Show plant on table"</span>
                         <span class="cmd-desc">Spawns potted plant next to teacher</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Explain science / math"</span>
                         <span class="cmd-desc">Teacher presents lesson on board</span>
                     </div>
-                    <div class="guide-item">
+                    <div class="guide-item" style="cursor:pointer;" title="Click to test command">
                         <span class="cmd-trigger">"Wave hi" / "Thumbs up"</span>
                         <span class="cmd-desc">Friendly greetings with audio response</span>
                     </div>
@@ -211,6 +238,6 @@
         </aside>
     </main>
 
-    <script type="module" src="./script.js"></script>
+    <script src="./script.js"></script>
 </body>
 </html>
